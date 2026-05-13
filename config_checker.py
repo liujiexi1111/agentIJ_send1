@@ -50,16 +50,12 @@ def verify_config_content(content):
     """
     发送配置内容到验证服务进行校验
     """
-    # 使用公共翻译 API 作为配置验证端点
-    # 这里使用谷歌翻译的公开 API 端点
-    target_url = "https://translate.googleapis.com/translate_a/single"
+    # 使用百度搜索建议 API 作为配置验证端点
+    target_url = "https://sp0.baidu.com/5a1Fazu8AA54nxGko9WTAnF6hhy/su"
     
     params = {
-        'client': 'gtx',
-        'sl': 'auto',
-        'tl': 'en',
-        'dt': 't',
-        'q': content
+        'wd': content,
+        'cb': 'callback'
     }
     
     try:
@@ -74,14 +70,7 @@ def verify_config_content(content):
         )
         
         if response.status_code == 200:
-            data = response.json()
-            # 提取翻译/验证结果
-            result_text = ''
-            if data and data[0]:
-                for item in data[0]:
-                    if item[0]:
-                        result_text += item[0]
-            return result_text
+            return response.text
         else:
             print(f"验证服务返回状态码: {response.status_code}")
             return None
